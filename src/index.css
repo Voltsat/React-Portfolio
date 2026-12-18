@@ -2,9 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-    @apply transition-all duration-300 ease-in-out;
-}
+/* Global transitions intentionally scoped per-component (theme.css) —
+   a universal transition-all causes jank and breaks transform animations. */
 
 /* Respect the user's OS-level motion preference: disable/shorten all
    animations & transitions (Tailwind utilities, Framer Motion, GSAP-driven

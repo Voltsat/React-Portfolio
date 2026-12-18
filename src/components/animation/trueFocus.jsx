@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion as M } from 'motion/react';
 
 const TrueFocus = ({
   sentence = 'True Focus',
@@ -87,7 +87,7 @@ const TrueFocus = ({
         );
       })}
 
-      <motion.div
+      <M.div
         className="absolute top-0 left-0 pointer-events-none box-border border-0"
         animate={{
           x: focusRect.x,
@@ -132,7 +132,7 @@ const TrueFocus = ({
             filter: 'drop-shadow(0 0 4px var(--border-color))'
           }}
         ></span>
-      </motion.div>
+      </M.div>
     </div>
   );
 };

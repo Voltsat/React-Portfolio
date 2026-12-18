@@ -1,58 +1,136 @@
-import { Github, Linkedin, Mail, ArrowRight, UserStar, PanelsTopLeft, ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight, Github, Linkedin, Mail, PanelsTopLeft, UserStar } from 'lucide-react';
 import TextType from './animation/textType';
 import Magnet from './reactbits/Magnet';
+import LightRays from './LightRays';
+import { Marquee, MaskLine } from './ui';
 
+const ticker = ['Flutter', 'Dart', 'React', 'JavaScript', 'Tailwind CSS', 'Vite', 'PHP', 'Python', 'Figma', 'Git & GitHub'];
 
-
-export default
-  function Hero() {
+export default function Hero() {
   return (
-    <section id='home' className="z-10 mx-4 flex flex-col text-center min-h-screen justify-center relative motion-scale-in-[0.25] motion-blur-in-[10px] motion-delay-[0.25s]/blur motion-ease-linear">
-      <div className="flex gap-4 mx-auto">
-        <h1 className="text-xl md:text-3xl font-thin text-white mb-3">Hi, I am</h1>
-        <span className="text-2xl md:text-6xl font-bold mb-2 md:mb-5 text-white z-10">
-          <TextType
-            text={["Devaccto RPL", "Dhabit Muhammad Faqih"]}
-            textColors={["#06b6d4", "#319e81"]}
-            typingSpeed={60}
-            pauseDuration={1750}
-            showCursor={true}
-            cursorCharacter="|"
-          />
-        </span>
+    <section id="home" className="hero">
+      <div className="hero__rays" aria-hidden="true">
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#4da3ff"
+          raysSpeed={1.1}
+          lightSpread={0.7}
+          rayLength={1.1}
+          followMouse={true}
+          mouseInfluence={0.08}
+          noiseAmount={0.06}
+          distortion={0.04}
+        />
       </div>
-      <h2 className="text-3xl md:text-8xl font-semibold mb-6 text-white">Mobile Developer</h2>
-      <p className="text-neutral-300 text-sm md:text-lg w-96 md:w-[768px] max-w-full mx-auto">Building products that matter. I am a Mobile Developer dedicated to designing and implementing high-performance, scalable systems that solve complex business challenges.</p>
-      <div className="flex justify-center space-x-6 mb-8 text-zinc-300 mt-4">
-        <a href="https://github.com/Voltsat" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile" className=" p-[6px] rounded-md hover:text-white  transition-colors duration-300 ">
-          <Github size={24} />
-        </a>
-        <a href="https://linkedin.com/in/dh" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" className=" p-[6px] rounded-md hover:text-white  transition-colors duration-300">
-          <Linkedin size={24} />
-        </a>
-        <a href="mailto:dhabitmuhammadfaqih@gmail.com" aria-label="Send me an email" className=" p-[6px] rounded-md hover:text-white  transition-colors duration-300">
-          <Mail size={24} />
-        </a>
+
+      <div className="container hero__inner">
+        <div className="hero__top mono">
+          <span>Portfolio — Vol. 01</span>
+          <span className="hero__top-mid">Mobile Developer</span>
+          <span>Gunung Putri, West Java, ID</span>
+        </div>
+
+        <div className="hero__name-row">
+          <div className="hero__name">
+            <span className="hero__eyebrow">
+            <span className="mono muted">Hi, I am</span>
+            <TextType
+              as="span"
+              text={['Devaccto RPL', 'Dhabit Muhammad Faqih']}
+              textColors={['#4da3ff', '#edeae3']}
+              typingSpeed={70}
+              pauseDuration={1750}
+              showCursor={true}
+              cursorCharacter="|"
+              className="hero__type"
+            />
+          </span>
+
+          <h1 className="hero__title">
+            <MaskLine>
+              <span className="display-hero">Dhabit</span>
+            </MaskLine>
+            <MaskLine delay={0.08}>
+              <span className="display-hero">Muhammad</span>
+            </MaskLine>
+            <MaskLine delay={0.16}>
+              <span className="display-hero hero__serif">
+                Faqih<span className="accent">.</span>
+              </span>
+            </MaskLine>
+          </h1>
+          </div>
+
+          <div className="hero__mark" aria-label="Dhabit personal mark">
+            <img src="/picsvg.svg" alt="" aria-hidden="true" />
+            <span className="mono">DMF / 01</span>
+          </div>
+        </div>
+
+        <div className="hero__under">
+          <div className="hero__role">
+            <p className="hero__role-text">
+              Mobile <em className="serif">Developer</em>
+            </p>
+
+            <div className="hero__socials">
+              <a
+                href="https://github.com/Voltsat"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit my GitHub profile"
+                className="hero__social"
+              >
+                <Github size={18} aria-hidden="true" />
+              </a>
+              <a
+                href="https://linkedin.com/in/dh"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit my LinkedIn profile"
+                className="hero__social"
+              >
+                <Linkedin size={18} aria-hidden="true" />
+              </a>
+              <a href="mailto:dhabitmuhammadfaqih@gmail.com" aria-label="Send me an email" className="hero__social">
+                <Mail size={18} aria-hidden="true" />
+              </a>
+            </div>
+
+            <a href="#about" className="hero__scroll" aria-label="Scroll to About section">
+              <ArrowDown size={15} aria-hidden="true" />
+              <span className="mono">Scroll</span>
+            </a>
+          </div>
+
+          <div className="hero__copy-block">
+            <p className="hero__copy">
+              Building products that matter. I am a Mobile Developer dedicated to designing and implementing
+              high-performance, scalable systems that solve complex business challenges.
+            </p>
+
+            <div className="hero__actions">
+              <Magnet padding={10} magnetStrength={6}>
+                <a href="#contact" className="btn btn--solid">
+                  <UserStar size={15} aria-hidden="true" />
+                  <span>Get in Touch</span>
+                </a>
+              </Magnet>
+              <Magnet padding={10} magnetStrength={6}>
+                <a href="#project" className="btn btn--ghost">
+                  <PanelsTopLeft size={15} aria-hidden="true" />
+                  <span>View Projects</span>
+                  <ArrowRight size={15} aria-hidden="true" className="btn__arrow" />
+                </a>
+              </Magnet>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="flex justify-center space-x-8 mb-8">
-        <Magnet padding={12} magnetStrength={4}>
-          <a href='#contact' className="flex items-center bg-blue-600 px-6 py-3 rounded-lg font-medium border border-gray-600 text-white hover:bg-blue-700 motion-scale-in-[0.5] motion-translate-x-in-[-141%] motion-translate-y-in-[4%] motion-opacity-in-[0%] motion-rotate-in-[-10deg] motion-blur-in-[5px] motion-duration-[0.35s] motion-duration-[0.53s]/scale motion-duration-[0.53s]/translate motion-duration-[0.63s]/rotate motion-ease-bounce">
-            <UserStar className="mr-1" />
-            <span>Get in Touch</span>
-          </a>
-        </Magnet>
-        <Magnet padding={12} magnetStrength={4}>
-          <a href='#project' className="flex group items-center bg-transparent pl-6 pr-1 py-3 rounded-lg font-medium border border-gray-600 text-white hover:border-blue-600 hover:pr-4 motion-scale-in-[0.5] motion-translate-x-in-[159%] motion-translate-y-in-[1%] motion-opacity-in-[0%] motion-rotate-in-[12deg] motion-blur-in-[5px] motion-duration-[0.35s] motion-duration-[0.53s]/scale motion-duration-[0.53s]/translate motion-duration-[0.63s]/rotate motion-ease-bounce">
-            <PanelsTopLeft className="mr-1" />
-            <span>View Projects</span>
-            <ArrowRight size={18} className="scale-0 group-hover:scale-100 ml-1 transition-all duration-200" />
-          </a>
-        </Magnet>
-      </div>
-      <div className='absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce'>
-        <ArrowDown size={30} className='text-white' />
+
+      <div className="hero__ticker">
+        <Marquee items={ticker} />
       </div>
     </section>
-
   );
 }

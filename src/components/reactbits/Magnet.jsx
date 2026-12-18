@@ -30,8 +30,17 @@ const Magnet = ({
 
       const distX = Math.abs(centerX - e.clientX);
       const distY = Math.abs(centerY - e.clientY);
+      const inRange = distX < width / 2 + padding && distY < height / 2 + padding;
+      const nearest = [...document.querySelectorAll('[data-magnet]')]
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          return { element, distance: Math.hypot(e.clientX - x, e.clientY - y) };
+        })
+        .sort((a, b) => a.distance - b.distance)[0]?.element;
 
-      if (distX < width / 2 + padding && distY < height / 2 + padding) {
+      if (inRange && nearest === magnetRef.current) {
         setIsActive(true);
 
         const offsetX = (e.clientX - centerX) / magnetStrength;
@@ -55,6 +64,7 @@ const Magnet = ({
     <div
       ref={magnetRef}
       className={wrapperClassName}
+      data-magnet="true"
       style={{ position: 'relative', display: 'inline-block' }}
       {...props}
     >
